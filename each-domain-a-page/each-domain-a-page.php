@@ -3,9 +3,9 @@
 Plugin Name: Each domain a page
 Plugin URI: https://github.com/joerivanveen/each-domain-a-page
 Description: Serves a specific landing page from WordPress depending on the domain used to access the WordPress installation.
-Version: 1.8.2
+Version: 1.8.3
 Requires at least: 6.2
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 5.6
 Author: Joeri van Veen
 Author URI: https://wp-developer.eu
@@ -15,7 +15,7 @@ Domain Path: /languages/
 */
 defined( 'ABSPATH' ) || die();
 // This is plugin nr. 7 by Ruige hond. It identifies as: ruigehond007.
-const RUIGEHOND007_VERSION = '1.8.2';
+const RUIGEHOND007_VERSION = '1.8.3';
 // Register hooks for plugin management.
 register_activation_hook( __FILE__, 'ruigehond007_activate' );
 register_deactivation_hook( __FILE__, 'ruigehond007_deactivate' );
@@ -484,7 +484,8 @@ class ruigehond007 {
 	 * @since 1.3.1 fix: substitute correct new domain rather than make it relative
 	 */
 	public function adminUrl( $url ) {
-		$slug = $this->slug;
+		if (null === ($slug = $this->slug)) return $url;
+
 		if ( isset( $this->canonicals[ $slug ] ) ) {
 			$child = substr( ( $string = $this->canonicals[ $slug ] ), strpos( $string, '/' ) + 1 );
 
